@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز مقعد - الأستاذة زهراء</title>
+    <style>
+        :root {
+            --primary-color: #0d1b2a;
+            --secondary-color: #1b263b;
+            --accent-color: #d4af37;
+            --bg-color: #f7f5f0;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Cairo', Tahoma, sans-serif, Arial;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(13, 27, 42, 0.15);
+            overflow: hidden;
+            border: 2px solid var(--accent-color);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--accent-color);
+            text-align: center;
+            padding: 25px 20px;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .form-container {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background-color: #faf9f6;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-submit {
+            background-color: #25d366;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #1ebe5d;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <h1>الأستاذة زهراء</h1>
+            <p>حجز مقعد في التدريس الخصوصي</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="bookingForm" onsubmit="sendToWhatsApp(event)">
+                
+                <div class="form-group">
+                    <label for="studentName">اسم الطالب الثلاثي:</label>
+                    <input type="text" id="studentName" required placeholder="أدخل اسم الطالب هنا">
+                </div>
+
+                <div class="form-group">
+                    <label for="studyStage">المرحلة الدراسية:</label>
+                    <select id="studyStage" required>
+                        <option value="" disabled selected>اختر المرحلة الدراسية</option>
+                        <option value="المرحلة الابتدائية">المرحلة الابتدائية</option>
+                        <option value="المرحلة المتوسطة">المرحلة المتوسطة</option>
+                        <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studySubject">المادة المطلوبة:</label>
+                    <input type="text" id="studySubject" required placeholder="مثال: كافة المواد / رياضيات / إنجليزية...">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    إرسال طلب الحجز عبر الواتساب
+                </button>
+            </form>
+            
+            <div class="footer-note">
+                العنوان: الميمونة، حي السلام، خلف الملعب
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('studentName').value;
+            const stage = document.getElementById('studyStage').value;
+            const subject = document.getElementById('studySubject').value;
+            
+            const phoneNumber = "9647779611537";
+            
+            const message = `السلام عليكم، أرغب بحجز مقعد تدريس خصوصي:\n\n` +
+                            `👤 اسم الطالب: ${name}\n` +
+                            `📚 المرحلة: ${stage}\n` +
+                            `📖 المادة: ${subject}`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.location.href = whatsappURL;
+        }
+    </script>
+
+</body>
+</html>
